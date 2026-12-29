@@ -8,6 +8,17 @@ Two scripts for a Linux box that serves as a home or small office gateway and ha
 
 They grew out of my home gateway, which has three providers. This repository is a version without the parts specific to my network.
 
+```mermaid
+flowchart LR
+    H["Home or office"] --> G["Linux gateway"]
+    G -->|"new connections, 2 of 3"| A["Provider A"]
+    G -->|"1 of 3"| B["Provider B"]
+    G -.->|"only when both are down"| C["Mobile internet"]
+    A --> I(("Internet"))
+    B --> I
+    C -.-> I
+```
+
 ## Sharing and failover
 
 Every second each line gets a ping, sent through that particular interface. An interface being "up" proves nothing: a provider can fail while the cable is fine. After three failed checks the main traffic moves to the next working line. It moves back only after ten good checks in a row, otherwise an unstable line would keep switching everyone back and forth.
@@ -56,4 +67,8 @@ The first one builds a client, a gateway and three providers out of network name
 
 IPv4 only: sharing and failover do not cover IPv6. The monitor supports both.
 
-MIT license. Written with the help of Claude.
+## Contact
+
+I take on work like this: network setups like this one, for homes and offices. Telegram [@kotik3528](https://t.me/kotik3528). Bugs go to [Issues](https://github.com/Koteika3528/multiwan-gateway/issues).
+
+MIT license. <sub>Written with the help of Claude.</sub>
