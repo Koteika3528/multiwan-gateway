@@ -1,0 +1,13 @@
+[Unit]
+Description=Latency and loss on every internet line
+After=network-online.target
+
+[Service]
+ExecStart=/usr/local/sbin/netmon.py run /etc/netmon.json
+StateDirectory=netmon
+Restart=always
+RestartSec=5
+Nice=5
+
+[Install]
+WantedBy=multi-user.target

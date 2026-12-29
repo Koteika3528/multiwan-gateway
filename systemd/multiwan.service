@@ -1,0 +1,12 @@
+[Unit]
+Description=Several internet lines: sharing and failover
+After=network-online.target nftables.service
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/sbin/multiwan.sh run /etc/multiwan.conf
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,18 @@
+{
+  "db": "/var/lib/netmon/netmon.db",
+  "raw_days": 30,
+  "wan_state": "/run/multiwan/line",
+  "targets": {
+    "router": {"title": "home router", "address": "192.168.0.1", "group": "lan"},
+    "near1": {"title": "server in the same country", "address": "192.0.2.10", "group": "near"},
+    "cf": {"title": "Cloudflare", "address": "1.1.1.1", "group": "far"},
+    "google": {"title": "Google", "address": "8.8.8.8", "group": "far"},
+    "cf6": {"title": "Cloudflare IPv6", "address": "2606:4700:4700::1111", "group": "far"}
+  },
+  "lines": {
+    "fiber": {"title": "Fiber", "dev": "eth1", "gateway": "198.51.100.1",
+              "targets": ["router", "near1", "cf", "google"], "targets_v6": ["cf6"]},
+    "dsl": {"title": "DSL", "dev": "eth2", "gateway": "203.0.113.1", "mark": 257,
+            "targets": ["near1", "cf", "google"]}
+  }
+}
